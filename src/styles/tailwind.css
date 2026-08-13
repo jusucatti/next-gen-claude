@@ -1,0 +1,20 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+
+/* Custom Breakpoints */
+@custom-media --sm (width >= 600px);
+@custom-media --md (width >= 905px);
+@custom-media --lg (width >= 1240px);
+@custom-media --xl (width >= 1440px);
+
+/* Hide scrollbar for conversation starters */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

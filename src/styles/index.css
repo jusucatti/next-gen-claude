@@ -1,0 +1,51 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+@import './darkmode.css';
+
+/* Shimmer animation for input border */
+@keyframes shimmer-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.input-shimmer-border {
+  position: relative;
+  background: white;
+  border-radius: 1rem;
+}
+
+@media (min-width: 768px) {
+  .input-shimmer-border {
+    border-radius: 1.5rem;
+  }
+}
+
+.input-shimmer-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.3),
+    rgba(124, 58, 237, 0.8),
+    rgba(59, 130, 246, 0.8),
+    rgba(59, 130, 246, 0.3),
+    rgba(124, 58, 237, 0.3)
+  );
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: shimmer-rotate 3s linear infinite;
+  pointer-events: none;
+}
